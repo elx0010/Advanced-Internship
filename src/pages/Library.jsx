@@ -6,7 +6,7 @@ import { auth, db } from '../firebase'
 import { BookDurationContext } from '../BookDurationContext'
 import Skeleton from '../components/Skeleton'
 import Sidebar from '../components/Sidebar'
-import '../styles/library.css'
+import '../styles/Library.css'
 import Modal from '../components/modal'
 
 export default function Library({ isAuthenticated, showModal, setShowModal, isSignUp, setIsSignUp, setFontSize }) {
