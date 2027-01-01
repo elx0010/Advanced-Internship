@@ -1,5 +1,4 @@
 
-/* LIBRARY PAGE - LAYOUT */
 .library__page-wrapper {
   display: flex;
   width: 100%;
@@ -46,7 +45,6 @@
   font-weight: 400;
 }
 
-/* BOOK CARDS */
 .library__books--wrapper {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -146,7 +144,6 @@
   color: #ffa500;
 }
 
-/* LOADING */
 .library__loading {
   display: flex;
   align-items: center;
@@ -156,7 +153,6 @@
   color: #666;
 }
 
-/* EMPTY STATE */
 .library__empty {
   display: flex;
   flex-direction: column;
@@ -205,6 +201,10 @@
 }
 
 @media (max-width: 768px) {
+  .library__row {
+    padding-left: 0;
+  }
+
   .library__books--wrapper {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }

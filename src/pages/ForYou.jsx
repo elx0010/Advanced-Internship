@@ -1,15 +1,14 @@
 import { useState, useEffect, useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { signOut } from 'firebase/auth'
-import { auth } from '../firebase'
 import Modal from '../components/modal'
 import Skeleton from '../components/Skeleton'
 import Sidebar from '../components/Sidebar'
 import { BookDurationContext } from '../BookDurationContext'
 import '../styles/for-you.css'
+import '../styles/sidebar.css'
 
-export default function ForYou({ showModal, setShowModal, isSignUp, setIsSignUp, isAuthenticated, setFontSize }) {
+export default function ForYou({ searchQuery, showModal, setShowModal, isSignUp, setIsSignUp, isAuthenticated, setFontSize }) {
   const navigate = useNavigate()
   const { durations, setDurations } = useContext(BookDurationContext)
   const [selectedBook, setSelectedBook] = useState(null)
@@ -125,26 +124,27 @@ export default function ForYou({ showModal, setShowModal, isSignUp, setIsSignUp,
           <div className="for-you__container">
               <div className="for-you__wrapper">
                 <div className="for-you__title">Selected just for you</div>
-                <div className="selected__book" onClick={() => navigate(`/book/${selectedBook[0].id}`)}>
+                <a className="selected__book" href={`/book/${selectedBook[0].id}`}>
+                  <div className="selected__book--sub-title">How Constant Innovation Creates Radically Successful Businesses</div>
+                  <div className="selected__book--line"></div>
                   <div className="selected__book--content">
-                    <p>How Constant Innovation Creates Radically Successful Businesses</p>
-                  </div>
-                  <div className="selected__book--image">
-                    <img src={selectedBook[0].imageLink} alt={selectedBook[0].title} />
-                  </div>
-                  <div className="selected__book--right">
-                    <h3>{selectedBook[0].title}</h3>
-                    <p>{selectedBook[0].author}</p>
-                    <div className="selected__book--info">
-                      <button className="play__btn">
-                        <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M8 5v14l11-7z"></path>
-                        </svg>
-                      </button>
-                      <span>{selectedBook[0].duration}</span>
+                    <figure className="selected__book--image--wrapper">
+                      <img src={selectedBook[0].imageLink} alt={selectedBook[0].title} />
+                    </figure>
+                    <div className="selected__book--text">
+                      <div className="selected__book--title">{selectedBook[0].title}</div>
+                      <div className="selected__book--author">{selectedBook[0].author}</div>
+                      <div className="selected__book--duration-wrapper">
+                        <div className="selected__book--icon">
+                          <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 5v14l11-7z"></path>
+                          </svg>
+                        </div>
+                        <div className="selected__book--duration">{selectedBook[0].duration}</div>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </a>
           
                 <div className="for-you__title">Recommended For You</div>
                 <div className="for-you__sub--title">We think you'll like these</div>

@@ -1,4 +1,4 @@
-/* PLAYER PAGE */
+
 .player__wrapper {
   display: flex;
   flex-direction: column;
@@ -44,7 +44,7 @@
   margin-bottom: 0;
 }
 
-/* BOTTOM PLAYER BAR */
+
 .player__bottom-bar {
   position: fixed;
   bottom: 0;
@@ -263,11 +263,11 @@
   }
 
   .player__main {
-    padding: 24px 16px;
+    padding: 24px 16px 100px 16px;
   }
 
   .player__title {
-    font-size: 20px;
+    font-size: 24px;
   }
 
   .player__content {
@@ -304,8 +304,15 @@
     justify-content: center;
   }
 
+  .player__bar-title {
+    font-size: 16px;
+  }
+  .player__bar-author {
+    font-size: 13px;
+  }
+
   .player__bar-cover {
-    width: 50px;
-    height: 50px;
+    width: 70px;
+    height: 70px;
   }
 }

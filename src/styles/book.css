@@ -24,9 +24,9 @@
 
 .inner__book {
   display: flex;
+  flex-direction: row-reverse;
   gap: 60px;
   width: 100%;
-  align-items: flex-start;
 }
 
 .inner__book--content {
@@ -303,10 +303,14 @@
 
   .inner__book--img {
     width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .inner__book--img img {
-    max-width: 100%;
+    width: 300px;
+    height: 300px;
   }
 }
 

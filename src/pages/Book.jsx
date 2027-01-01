@@ -226,6 +226,9 @@ export default function Book({ isAuthenticated, setShowModal, showModal, setIsSi
       <div className="book__row">
       <div className="book__container">
         <div className="inner__book">
+          <figure className="inner__book--img">
+            <img src={book.imageLink} alt={book.title} />
+          </figure>
           <div className="inner__book--content">
             <h1 className="inner__book--title">{book.title}</h1>
             <p className="inner__book--author">{book.author}</p>
@@ -291,9 +294,7 @@ export default function Book({ isAuthenticated, setShowModal, showModal, setIsSi
             </div>
           </div>
 
-          <figure className="inner__book--img">
-            <img src={book.imageLink} alt={book.title} />
-          </figure>
+          
         </div>
       </div>
       {showModal && <Modal isSignUp={isSignUp} setIsSignUp={setIsSignUp} onClose={() => setShowModal(false)} />}

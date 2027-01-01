@@ -6,7 +6,7 @@ import { MdHelpOutline } from 'react-icons/md'
 import logo from '../../assets/logo.png'
 import '../styles/sidebar.css'
 
-export default function Sidebar({ isAuthenticated, setFontSize, showModal, setShowModal, isSignUp, setIsSignUp, playerOpen }) {
+export default function Sidebar({ isAuthenticated, setFontSize, showModal, setShowModal, isSignUp, setIsSignUp, playerOpen, isMobileOpen, setIsMobileOpen }) {
 
   const handleLogout = async () => {
     try {
@@ -16,14 +16,20 @@ export default function Sidebar({ isAuthenticated, setFontSize, showModal, setSh
     }
   }
 
+  const handleLinkClick = () => {
+    setIsMobileOpen(false)
+  }
+
   return (
-    <div className="sidebar sidebar--open">
+    <>
+      <div className={`sidebar__overlay ${isMobileOpen ? 'sidebar__overlay--visible' : ''}`} onClick={() => setIsMobileOpen(false)}></div>
+      <div className={`sidebar ${isMobileOpen ? 'sidebar--mobile-open' : ''}`}>
       <div className="sidebar__logo">
         <img src={logo} alt="logo" />
       </div>
       <div className="sidebar__wrapper">
         <div className="sidebar__top">
-          <Link to="/for-you" className="sidebar__link--wrapper">
+          <Link to="/for-you" className="sidebar__link--wrapper" onClick={handleLinkClick}>
             <div className="sidebar__link--line"></div>
             <div className="sidebar__icon--wrapper">
               <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 1024 1024" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
@@ -32,7 +38,7 @@ export default function Sidebar({ isAuthenticated, setFontSize, showModal, setSh
             </div>
             <div className="sidebar__link--text">For you</div>
           </Link>
-          <Link to="/library" className="sidebar__link--wrapper">
+          <Link to="/library" className="sidebar__link--wrapper" onClick={handleLinkClick}>
             <div className="sidebar__link--line"></div>
             <div className="sidebar__icon--wrapper">
               <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 16 16" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
@@ -68,7 +74,7 @@ export default function Sidebar({ isAuthenticated, setFontSize, showModal, setSh
 
         </div>
         <div className={playerOpen ? "sidebar__bottom sidebar--with-player" : 'sidebar__bottom'}>
-          <Link to='/settings' className="sidebar__link--wrapper" style={{ cursor: 'pointer' }}>
+          <Link to='/settings' className="sidebar__link--wrapper" style={{ cursor: 'pointer' }} onClick={handleLinkClick}>
             <div className="sidebar__link--line"></div>
             <div className="sidebar__icon--wrapper">
               <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
@@ -100,10 +106,9 @@ export default function Sidebar({ isAuthenticated, setFontSize, showModal, setSh
             </div>
             <div className="sidebar__link--text">{isAuthenticated ? 'Logout' : 'Login'}</div>
           </div>
-          
-    
         </div>
       </div>
     </div>
+    </>
   )
 }

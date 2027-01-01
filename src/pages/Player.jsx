@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import axios from 'axios'
 import AudioPlayer from '../components/AudioPlayer'
-import Skeleton from '../components/Skeleton'
 import '../styles/player.css'
 
 export default function Player({ fontSize }) {
